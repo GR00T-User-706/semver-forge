@@ -19,6 +19,17 @@ application-specific settings. For the complete language specification, see
 [TOML v1.0.0](https://toml.io/en/v1.0.0/). The installed manual is
 `man svf-config`.
 
+## Master config shared by all forges
+
+A `.forge.toml` file at the project root is the master config read by every
+forge (ProForge, pkgForge, SemVer Forge). Its `[project]` table holds shared
+package metadata (`name`, `description`, and, for packaging consumers, further
+fields such as `license`, `maintainer`, `homepage`). SemVer Forge reads
+`[project]` `name` and `description` from `.forge.toml` with the highest
+precedence when inferring project metadata during `svf init`. Each forge's own
+config keeps the settings that only that forge uses; SemVer Forge never reads
+version or release policy from `.forge.toml`.
+
 ## TOML syntax
 
 A TOML file is made of key/value assignments and tables. A table header uses

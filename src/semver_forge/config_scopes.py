@@ -99,9 +99,7 @@ def effective_config(root: Path) -> tuple[dict, dict, list[str]]:
     if not isinstance(authorization, dict) or not isinstance(
         authorization.get("require_confirmation", True), bool
     ):
-        raise ConfigError(
-            "effective config [authorization].require_confirmation must be a boolean"
-        )
+        raise ConfigError("effective config [authorization].require_confirmation must be a boolean")
     discovery_keys = merged.get("sync", {}).get("discovery_keys", [])
     if not isinstance(discovery_keys, list) or not all(
         isinstance(key, str) and key for key in discovery_keys
@@ -140,7 +138,7 @@ def _render_toml_value(value) -> str:
         return json.dumps(value, ensure_ascii=False)
     if isinstance(value, bool):
         return "true" if value else "false"
-    if isinstance(value, (int, float)):
+    if isinstance(value, int | float):
         return str(value)
     if isinstance(value, list):
         return "[" + ", ".join(_render_toml_value(item) for item in value) + "]"

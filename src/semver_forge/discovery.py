@@ -6,6 +6,7 @@ import json
 import re
 from pathlib import Path
 
+from .master import master_project_metadata
 from .semver import Version
 
 try:
@@ -88,14 +89,19 @@ def _candidate(root: Path, filename: str, kind: str, key: str | None):
 
 def _project_metadata(root: Path):
     metadata = {}
+    master = master_project_metadata(root)
+    if master.get("name"):
+        metadata["name"] = master["name"]
+    if master.get("description"):
+        metadata["description"] = master["description"]
     pyproject = root / "pyproject.toml"
     if pyproject.is_file():
         try:
             project = tomllib.loads(pyproject.read_text(encoding="utf-8")).get("project", {})
             if project.get("name"):
-                metadata["name"] = project["name"]
+                metadata.setdefault("name", project["name"])
             if project.get("description"):
-                metadata["description"] = project["description"]
+                metadata.setdefault("description", project["description"])
         except (OSError, tomllib.TOMLDecodeError):
             pass
     package = root / "package.json"
