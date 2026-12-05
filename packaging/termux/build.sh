@@ -34,16 +34,16 @@ VERSION_VALUE="$(<VERSION)"
 }
 
 BUILD_DIR="packaging/termux/.build"
-VENDOR_DIR="$BUILD_DIR/vendor"
-if [[ -e "$BUILD_DIR" ]]; then
-    printf "error: build staging directory already exists: %s\n" "$BUILD_DIR" >&2
-    printf "%s\n" "inspect it and remove it manually before rebuilding" >&2
+VENDOR_DIR="packaging/termux/vendor"
+if [[ -e "$BUILD_DIR" || -e "$VENDOR_DIR" ]]; then
+    printf "error: build staging directory already exists: %s\n" "$BUILD_DIR $VENDOR_DIR" >&2
+    printf "%s\n" "inspect them and remove them manually before rebuilding" >&2
     exit 1
 fi
 
 mkdir -p "$VENDOR_DIR"
 cleanup() {
-    rm -rf -- "$BUILD_DIR"
+    rm -rf -- "$BUILD_DIR" "$VENDOR_DIR"
 }
 trap cleanup EXIT
 
