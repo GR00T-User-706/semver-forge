@@ -31,6 +31,10 @@ data_files:
     source: src/semver_forge
     source_recurse: true
 
+  lib/semver-forge/vendor:
+    source: packaging/termux/vendor
+    source_recurse: true
+
   share/man/man1/svf.1:
     source: man/svf.1
 
