@@ -1,4 +1,4 @@
-from package_name import __version__
+from semver_forge import __version__
 
 
 def test_version_is_defined() -> None:
