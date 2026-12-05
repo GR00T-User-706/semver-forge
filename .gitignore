@@ -44,3 +44,7 @@ Thumbs.db
 secrets/
 .semver-forge.toml
 
+# Termux packaging staging
+packaging/termux/.build/
+packaging/termux/vendor/
+
